@@ -35,18 +35,22 @@
   .muted { color: var(--muted); }
   .small { font-size: 13px; }
   label { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 6px; }
-  select, input, textarea { width: 100%; font: inherit; padding: 12px; border: 1px solid #d9d2bf; border-radius: 10px; background: #fff; color: var(--ink); }
-  textarea { min-height: 70px; resize: vertical; }
+  select, input { width: 100%; font: inherit; padding: 12px; border: 1px solid #d9d2bf; border-radius: 10px; background: #fff; color: var(--ink); }
   button { font: inherit; cursor: pointer; border: 0; border-radius: 12px; padding: 14px 16px; font-weight: 650; }
   button:disabled { opacity: .55; cursor: default; }
-  button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
   .btn-primary { background: var(--blue); color: #fff; width: 100%; font-size: 18px; padding: 18px; }
   .btn-orange { background: var(--orange); color: var(--navy); width: 100%; font-size: 18px; padding: 18px; }
   .btn-outline { background: var(--orange-tint); color: var(--navy); width: 100%; border: 1.5px solid var(--orange); }
   .btn-red { background: var(--navy); color: #fff; width: 100%; font-size: 18px; padding: 18px; }
   .btn-ghost { white-space: nowrap; flex-shrink: 0; background: transparent; color: var(--muted); padding: 6px 10px; border: 1px solid var(--line); font-size: 13px; font-weight: 600; }
   .btn-soft { background: var(--blue-tint); color: var(--navy); width: 100%; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn-link { display: block; text-align: center; text-decoration: none; border-radius: 12px; padding: 14px 16px; font-weight: 650; }
+  .btn-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .ask { border-top: 4px solid var(--orange); }
+  .ask h2 { font-size: 20px; margin-bottom: 6px; }
+  .field-error { color: #8c1d18; font-size: 14px; font-weight: 600; margin-top: 10px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   .stack > * + * { margin-top: 10px; }
   .clock { font-variant-numeric: tabular-nums; font-size: 44px; font-weight: 750; letter-spacing: -1px; margin: 6px 0 2px; }
   .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 650; padding: 4px 10px; border-radius: 999px; }
@@ -94,6 +98,21 @@
 
   <!-- Signed in -->
   <section class="hidden" id="view-main">
+    <!-- Asked after clocking out of a session that has no lunch -->
+    <form class="card ask hidden" id="lunch-ask" novalidate>
+      <h2>Did you take a lunch?</h2>
+      <p id="lunch-ask-text"></p>
+      <div class="row">
+        <div><label for="lunch-from">Lunch started</label><input type="time" id="lunch-from"></div>
+        <div><label for="lunch-to">Lunch ended</label><input type="time" id="lunch-to"></div>
+      </div>
+      <div class="field-error hidden" id="lunch-error" role="alert"></div>
+      <div class="stack" style="margin-top:16px">
+        <button type="submit" class="btn-primary" id="btn-lunch-save">Add my lunch</button>
+        <button type="button" class="btn-soft" id="btn-lunch-none">I didn't take a lunch</button>
+      </div>
+    </form>
+
     <div class="card">
       <h1 id="hello">Hi!</h1>
 
@@ -125,30 +144,9 @@
     </div>
 
     <div class="card">
-      <h2>Running late or can't make it?</h2>
-      <div class="row" id="notice-buttons">
-        <button class="btn-outline" id="btn-show-late">I'm running late</button>
-        <button class="btn-outline" id="btn-show-absent">I can't attend</button>
-      </div>
-
-      <form id="form-late" class="hidden">
-        <label for="late-loc">Location</label><select id="late-loc"></select>
-        <label for="late-min">About how late?</label>
-        <select id="late-min">
-          <option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15" selected>15 minutes</option>
-          <option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option>
-          <option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option>
-        </select>
-        <label for="late-note">Note (optional)</label><textarea id="late-note" maxlength="500" placeholder="e.g. traffic on the 805"></textarea>
-        <div class="row" style="margin-top:14px"><button type="button" class="btn-soft" data-cancel>Cancel</button><button type="submit" class="btn-primary" style="font-size:16px;padding:14px">Send</button></div>
-      </form>
-
-      <form id="form-absent" class="hidden">
-        <label for="abs-loc">Location</label><select id="abs-loc"></select>
-        <label for="abs-date">Date</label><input type="date" id="abs-date">
-        <label for="abs-note">Reason (optional)</label><textarea id="abs-note" maxlength="500" placeholder="e.g. sick"></textarea>
-        <div class="row" style="margin-top:14px"><button type="button" class="btn-soft" data-cancel>Cancel</button><button type="submit" class="btn-primary" style="font-size:16px;padding:14px">Send</button></div>
-      </form>
+      <h2>Running late or need time off?</h2>
+      <p class="muted" id="form-help">Fill out the form if you're running late, sick, or need a day off. It opens in a new tab.</p>
+      <a class="btn-outline btn-link" id="form-link" target="_blank" rel="noopener">Open the late / time off form</a>
     </div>
   </section>
 </main>
@@ -161,7 +159,7 @@
   var LS_KEY = 'telTimeclock.session';
   var $ = function (id) { return document.getElementById(id); };
 
-  var S = { session: null, expires: 0, profile: null, open: null, offset: 0, lunchReq: 5, busy: false };
+  var S = { session: null, expires: 0, profile: null, open: null, pendingLunch: null, formUrl: '', offset: 0, lunchReq: 5, busy: false };
 
   // ---------- storage ----------
   function loadSession() {
@@ -178,7 +176,7 @@
     try { localStorage.setItem(LS_KEY, JSON.stringify({ token: token, expires: expires })); } catch (e) {}
   }
   function clearSession() {
-    S.session = null; S.profile = null; S.open = null;
+    S.session = null; S.profile = null; S.open = null; S.pendingLunch = null;
     try { localStorage.removeItem(LS_KEY); } catch (e) {}
   }
 
@@ -229,7 +227,6 @@
     return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
   }
   function now() { return Date.now() + S.offset; }
-  function todayISO() { var d = new Date(now()); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
 
   function withBusy(btn, label, promiseFn) {
     if (S.busy) return;
@@ -239,10 +236,12 @@
     var original = btn.innerHTML;
     btn.innerHTML = '<span class="spinner"></span>' + label;
     return promiseFn().then(function (res) {
+      if (res.keepBanner) return;
       applyState(res);
       var notes = (res.notes || []);
-      var warn = res.closed && res.closed.flags && res.closed.flags.length;
-      banner(warn ? 'warn' : 'ok', notes.join(' ') + (warn ? ' Flagged for review: ' + res.closed.flags.join(', ') + '.' : ''));
+      // A missing lunch isn't reported as a problem while we're still asking about it.
+      var flags = ((res.closed && res.closed.flags) || []).filter(function (f) { return !(S.pendingLunch && f.indexOf('NO LUNCH') === 0); });
+      banner(flags.length ? 'warn' : 'ok', notes.join(' ') + (flags.length ? ' Flagged for review: ' + flags.join(', ') + '.' : ''));
     }).catch(handleError).then(function () {
       S.busy = false; btn.innerHTML = original;
       buttons.forEach(function (b) { b.disabled = false; });
@@ -263,6 +262,8 @@
     if (res.session) saveSession(res.session, res.sessionExpires);
     if (res.profile) S.profile = res.profile;
     S.open = res.open || null;
+    S.pendingLunch = res.pendingLunch || null;
+    if (res.settings) S.formUrl = res.settings.timeOffFormUrl || '';
     if (res.settings && res.settings.lunchRequiredHours) S.lunchReq = res.settings.lunchRequiredHours;
   }
 
@@ -293,7 +294,9 @@
     $('hello').textContent = 'Hi, ' + S.profile.name.split(' ')[0] + '!';
 
     var hasLocs = S.profile.locations.length > 0;
-    ['location', 'late-loc', 'abs-loc'].forEach(function (id) { fillLocations($(id), true); });
+    fillLocations($('location'), true);
+    renderLunchAsk();
+    renderFormLink();
     if (!hasLocs) banner('warn', 'You have no locations assigned yet. Ask your admin to add them on the Coaches tab.');
     $('btn-in').disabled = S.busy || !hasLocs;
 
@@ -314,6 +317,26 @@
     tick();
   }
 
+  function renderLunchAsk() {
+    var p = S.pendingLunch, form = $('lunch-ask');
+    form.classList.toggle('hidden', !p);
+    if (!p) return;
+    if (form.dataset.session !== p.id) { form.reset(); form.dataset.session = p.id; lunchError(''); }
+    var day = new Date(p.clockIn), isToday = day.toDateString() === new Date(now()).toDateString();
+    $('lunch-ask-text').textContent = 'You worked at ' + p.location + ' from ' + fmtTime(p.clockIn) + ' to ' + fmtTime(p.clockOut) +
+      (isToday ? '' : ' on ' + day.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })) +
+      ' with no lunch recorded. If you took one, add the times here.';
+  }
+  function lunchError(text) { $('lunch-error').textContent = text; $('lunch-error').classList.toggle('hidden', !text); }
+
+  function renderFormLink() {
+    var ok = /^https:\/\//.test(S.formUrl);
+    $('form-link').classList.toggle('hidden', !ok);
+    if (!ok) { $('form-help').textContent = 'Please contact your manager if you are running late, sick, or need a day off.'; return; }
+    // Hint to Google which account to open the form with, for browsers signed in to several.
+    $('form-link').href = S.formUrl + (S.formUrl.indexOf('?') < 0 ? '?' : '&') + 'authuser=' + encodeURIComponent(S.profile.email);
+  }
+
   function workedMs() {
     var o = S.open; if (!o) return 0;
     var end = now();
@@ -329,7 +352,7 @@
     var rem = $('lunch-reminder');
     var needLunch = !S.open.lunchStart && w >= (S.lunchReq - 0.5) * 3600000;
     rem.classList.toggle('hidden', !needLunch);
-    if (needLunch) rem.textContent = 'Shifts of ' + S.lunchReq + '+ hours need a lunch break — remember to clock your lunch.';
+    if (needLunch) rem.textContent = 'Shifts of ' + S.lunchReq + '+ hours need a lunch break. Remember to clock your lunch.';
   }
   setInterval(tick, 1000);
 
@@ -393,34 +416,24 @@
     withBusy(btn, 'Clocking out…', function () { return api('clockOut'); });
   });
 
-  function openForm(id) {
-    $('notice-buttons').classList.add('hidden');
-    ['form-late', 'form-absent'].forEach(function (f) { $(f).classList.toggle('hidden', f !== id); });
-    if (id === 'form-absent') { $('abs-date').min = todayISO(); if (!$('abs-date').value) $('abs-date').value = todayISO(); }
-  }
-  function closeForms() {
-    $('notice-buttons').classList.remove('hidden');
-    ['form-late', 'form-absent'].forEach(function (f) { $(f).classList.add('hidden'); $(f).reset(); });
-  }
-  $('btn-show-late').addEventListener('click', function () { openForm('form-late'); });
-  $('btn-show-absent').addEventListener('click', function () { openForm('form-absent'); });
-  document.querySelectorAll('[data-cancel]').forEach(function (b) { b.addEventListener('click', closeForms); });
-
-  $('form-late').addEventListener('submit', function (ev) {
+  $('lunch-ask').addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var btn = this.querySelector('[type=submit]');
-    withBusy(btn, 'Sending…', function () {
-      return api('notice', { type: 'late', location: $('late-loc').value, minutes: Number($('late-min').value), note: $('late-note').value })
-        .then(function (r) { closeForms(); return r; });
+    var from = $('lunch-from').value, to = $('lunch-to').value;
+    if (!from || !to) { lunchError('Enter both the start and end of your lunch.'); return; }
+    if (to <= from) { lunchError('Lunch has to end after it starts. Check AM and PM.'); return; }
+    lunchError('');
+    var id = S.pendingLunch.id;
+    withBusy($('btn-lunch-save'), 'Adding lunch…', function () {
+      return api('addLunch', { sessionId: id, start: from, end: to }).catch(function (err) {
+        if (err.code !== 'BAD_REQUEST') throw err;
+        lunchError(err.message); // e.g. outside the shift: show it next to the fields
+        return { keepBanner: true };
+      });
     });
   });
-  $('form-absent').addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var btn = this.querySelector('[type=submit]');
-    withBusy(btn, 'Sending…', function () {
-      return api('notice', { type: 'absent', location: $('abs-loc').value, date: $('abs-date').value, note: $('abs-note').value })
-        .then(function (r) { closeForms(); return r; });
-    });
+  $('btn-lunch-none').addEventListener('click', function () {
+    var id = S.pendingLunch.id;
+    withBusy(this, 'Saving…', function () { return api('noLunch', { sessionId: id }); });
   });
 
   $('signout').addEventListener('click', function () {
