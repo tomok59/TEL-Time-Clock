@@ -35,10 +35,10 @@
   .muted { color: var(--muted); }
   .small { font-size: 13px; }
   label { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 6px; }
-  select, input { width: 100%; font: inherit; padding: 12px; border: 1px solid #d9d2bf; border-radius: 10px; background: #fff; color: var(--ink); }
+  select, input, textarea { width: 100%; font: inherit; padding: 12px; border: 1px solid #d9d2bf; border-radius: 10px; background: #fff; color: var(--ink); }
   button { font: inherit; cursor: pointer; border: 0; border-radius: 12px; padding: 14px 16px; font-weight: 650; }
   button:disabled { opacity: .55; cursor: default; }
-  button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, .cal:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
   .btn-primary { background: var(--blue); color: #fff; width: 100%; font-size: 18px; padding: 18px; }
   .btn-orange { background: var(--orange); color: var(--navy); width: 100%; font-size: 18px; padding: 18px; }
   .btn-outline { background: var(--orange-tint); color: var(--navy); width: 100%; border: 1.5px solid var(--orange); }
@@ -64,6 +64,45 @@
   .banner.ok { background: var(--blue-tint); color: var(--navy); border-left: 4px solid var(--blue); }
   .banner.warn { background: var(--orange-tint); color: var(--navy); border-left: 4px solid var(--orange); }
   .banner.err { background: #fbe9e7; color: #8c1d18; border-left: 4px solid var(--red); }
+  textarea { min-height: 70px; resize: vertical; }
+  .btn-mid { font-size: 16px; padding: 14px; }
+  #notice-buttons .btn-outline { display: flex; align-items: center; justify-content: center; padding: 14px 8px; }
+
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #ebe5d4; border-radius: 12px; padding: 4px; margin: 0 auto 16px; max-width: 488px; }
+  .tabs button { background: transparent; color: var(--navy); padding: 10px; border-radius: 9px; font-size: 15px; }
+  .tabs button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 3px rgba(25,42,81,.16); }
+
+  body.wide main { max-width: 1000px; }
+  .cal-card { padding: 16px; }
+  .cal-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 8px; }
+  .cal-bar h1 { font-size: 20px; margin: 0; }
+  .cal-nav { display: flex; gap: 6px; }
+  .cal-nav button { color: var(--navy); min-height: 40px; }
+  .cal-arrow { width: 44px; font-size: 20px; line-height: 1; }
+  .cal { --hour: 48px; --gutter: 46px; position: relative; overflow-y: auto; height: min(62vh, 620px); min-height: 340px; border: 1px solid var(--line); border-radius: 10px; }
+  .cal-head, .cal-body { display: grid; grid-template-columns: var(--gutter) repeat(var(--days), minmax(0, 1fr)); }
+  .cal-head { position: sticky; top: 0; z-index: 3; background: #fff; border-bottom: 1px solid var(--line); }
+  .cal-day { text-align: center; padding: 6px 2px; font-size: 12px; color: var(--muted); border-left: 1px solid var(--line); }
+  .cal-day b { display: block; margin: 2px auto 0; width: 30px; height: 30px; line-height: 30px; border-radius: 50%; font-size: 16px; color: var(--navy); }
+  .cal-day.today b { background: var(--navy); color: #fff; }
+  .cal-hours span { display: block; height: var(--hour); text-align: right; padding-right: 6px; font-size: 11px; color: var(--muted); line-height: 1; }
+  .cal-hours span i { font-style: normal; position: relative; top: -5px; }
+  .cal-hours span:first-child i { visibility: hidden; }
+  .cal-col { position: relative; height: calc(var(--hour) * 24); border-left: 1px solid var(--line);
+    background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px var(--hour)); }
+  .cal-now { position: absolute; left: 0; right: 0; height: 2px; background: var(--orange); z-index: 2; pointer-events: none; }
+  .cal-now::before { content: ""; position: absolute; left: -4px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); }
+  .cal .ev { position: absolute; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; overflow: hidden; text-align: left; border-radius: 6px; padding: 4px 5px 4px 7px; border: 1px solid #fff; border-left: 4px solid var(--blue);
+    background: #d9e5f8; color: var(--navy); font-size: 12px; font-weight: 400; line-height: 1.25; }
+  .cal .ev b, .cal .ev .t { flex: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; -webkit-hyphens: auto; hyphens: auto; }
+  .cal .ev.c1 { background: #fbdcc6; border-left-color: var(--orange); }
+  .cal .ev.c2 { background: #dcdfe8; border-left-color: var(--navy); }
+  .cal .ev.closed { background: repeating-linear-gradient(135deg, #f4f1e8 0 6px, #ebe6d8 6px 12px); border-left-color: #a9a391; color: #5b5749; }
+  .cal .ev.closed .t { text-decoration: line-through; }
+  .cal .ev[aria-pressed="true"] { outline: 2px solid var(--navy); outline-offset: 0; z-index: 1; }
+  .cal-detail { font-weight: 600; }
+  .cal-detail:empty { display: none; }
+  @media (max-width: 480px) { .cal-card { padding: 14px 10px; } .cal { --gutter: 38px; } .cal-hours span { font-size: 10px; padding-right: 4px; } .cal .ev { font-size: 11px; letter-spacing: -.1px; padding: 3px 2px 3px 4px; border-left-width: 3px; } .cal .ev.narrow b, .cal .ev.narrow .t { white-space: nowrap; } }
   .hidden { display: none !important; }
   #gis-button { display: flex; justify-content: center; min-height: 44px; margin: 18px 0 6px; }
   footer { text-align: center; font-size: 12px; color: var(--muted); padding: 0 16px 24px; }
@@ -98,6 +137,12 @@
 
   <!-- Signed in -->
   <section class="hidden" id="view-main">
+   <nav class="tabs" aria-label="Pages">
+     <button type="button" id="tab-clock" aria-pressed="true">Time clock</button>
+     <button type="button" id="tab-schedule" aria-pressed="false">My schedule</button>
+   </nav>
+
+   <div id="page-clock">
     <!-- Asked after clocking out of a session that has no lunch -->
     <form class="card ask hidden" id="lunch-ask" novalidate>
       <h2>Did you take a lunch?</h2>
@@ -145,9 +190,42 @@
 
     <div class="card">
       <h2>Running late or need time off?</h2>
-      <p class="muted" id="form-help">Fill out the form if you're running late, sick, or need a day off. It opens in a new tab.</p>
-      <a class="btn-outline btn-link" id="form-link" target="_blank" rel="noopener">Open the late / time off form</a>
+      <div class="row" id="notice-buttons">
+        <button type="button" class="btn-outline" id="btn-show-late">I'm running late</button>
+        <a class="btn-outline btn-link" id="form-link" target="_blank" rel="noopener">Request time off</a>
+      </div>
+      <p class="muted small" id="form-help" style="margin:12px 0 0">Time off and sick days are requested on a form that opens in a new tab.</p>
+
+      <form id="form-late" class="hidden">
+        <label for="late-loc">Location</label><select id="late-loc"></select>
+        <label for="late-min">About how late?</label>
+        <select id="late-min">
+          <option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15" selected>15 minutes</option>
+          <option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option>
+          <option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option>
+        </select>
+        <label for="late-note">Note to the school (optional)</label><textarea id="late-note" maxlength="500" placeholder="e.g. traffic on the 805"></textarea>
+        <div class="row" style="margin-top:14px"><button type="button" class="btn-soft" id="btn-late-cancel">Cancel</button><button type="submit" class="btn-primary btn-mid" id="btn-late-send">Send</button></div>
+      </form>
     </div>
+   </div>
+
+   <!-- Week calendar -->
+   <div id="page-schedule" class="hidden">
+    <div class="card cal-card">
+      <div class="cal-bar">
+        <h1 id="cal-title">My schedule</h1>
+        <div class="cal-nav">
+          <button type="button" class="btn-ghost" id="cal-today">This week</button>
+          <button type="button" class="btn-ghost cal-arrow" id="cal-prev" aria-label="Previous week">‹</button>
+          <button type="button" class="btn-ghost cal-arrow" id="cal-next" aria-label="Next week">›</button>
+        </div>
+      </div>
+      <p class="muted small" id="cal-note"></p>
+      <p class="cal-detail small" id="cal-detail" aria-live="polite"></p>
+      <div class="cal hidden" id="cal" tabindex="0" role="group" aria-label="Week calendar"></div>
+    </div>
+   </div>
   </section>
 </main>
 <footer id="footer"></footer>
@@ -159,7 +237,7 @@
   var LS_KEY = 'telTimeclock.session';
   var $ = function (id) { return document.getElementById(id); };
 
-  var S = { session: null, expires: 0, profile: null, open: null, pendingLunch: null, formUrl: '', offset: 0, lunchReq: 5, busy: false };
+  var S = { session: null, expires: 0, profile: null, open: null, pendingLunch: null, formUrl: '', page: 'clock', sched: null, schedAt: 0, schedLoading: false, schedError: '', week: null, offset: 0, lunchReq: 5, busy: false };
 
   // ---------- storage ----------
   function loadSession() {
@@ -177,6 +255,7 @@
   }
   function clearSession() {
     S.session = null; S.profile = null; S.open = null; S.pendingLunch = null;
+    S.page = 'clock'; S.sched = null; S.schedError = ''; S.week = null; // the next coach on this device starts clean
     try { localStorage.removeItem(LS_KEY); } catch (e) {}
   }
 
@@ -189,14 +268,14 @@
   function api(action, data, attempt) {
     attempt = attempt || 0;
     var payload = Object.assign({ action: action, session: S.session }, data || {});
-    if (!payload.requestId && action !== 'login' && action !== 'status') payload.requestId = uuid();
+    if (!payload.requestId && action !== 'login' && action !== 'status' && action !== 'schedule') payload.requestId = uuid();
     var t0 = performance.now();
     // text/plain avoids a CORS preflight; Apps Script answers with a redirect that allows any origin.
     return fetch(CFG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), redirect: 'follow' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (res) {
         var rt = Math.round(performance.now() - t0);
-        footer('Saved · ' + rt + ' ms round trip' + (res.ms != null ? ' (' + res.ms + ' ms on server)' : ''));
+        footer((action === 'status' || action === 'schedule' ? 'Loaded · ' : 'Saved · ') + rt + ' ms round trip' + (res.ms != null ? ' (' + res.ms + ' ms on server)' : ''));
         if (res.serverTime) S.offset = res.serverTime - Date.now();
         if (!res.ok) { var err = new Error(res.error || 'Request failed'); err.code = res.code; throw err; }
         return res;
@@ -283,6 +362,7 @@
   function render() {
     if (!S.session) {
       $('who').classList.add('hidden');
+      document.body.classList.remove('wide');
       show('view-signin');
       renderGisButton();
       return;
@@ -294,11 +374,20 @@
     $('hello').textContent = 'Hi, ' + S.profile.name.split(' ')[0] + '!';
 
     var hasLocs = S.profile.locations.length > 0;
+    var onSchedule = S.page === 'schedule';
+    document.body.classList.toggle('wide', onSchedule);
+    $('page-clock').classList.toggle('hidden', onSchedule);
+    $('page-schedule').classList.toggle('hidden', !onSchedule);
+    $('tab-clock').setAttribute('aria-pressed', String(!onSchedule));
+    $('tab-schedule').setAttribute('aria-pressed', String(onSchedule));
+    if (onSchedule) renderSchedule();
+
     fillLocations($('location'), true);
+    fillLocations($('late-loc'), true);
     renderLunchAsk();
     renderFormLink();
     if (!hasLocs) banner('warn', 'You have no locations assigned yet. Ask your admin to add them on the Coaches tab.');
-    $('btn-in').disabled = S.busy || !hasLocs;
+    $('btn-in').disabled = $('btn-late-send').disabled = S.busy || !hasLocs;
 
     var o = S.open;
     $('state-off').classList.toggle('hidden', !!o);
@@ -332,10 +421,133 @@
   function renderFormLink() {
     var ok = /^https:\/\//.test(S.formUrl);
     $('form-link').classList.toggle('hidden', !ok);
-    if (!ok) { $('form-help').textContent = 'Please contact your manager if you are running late, sick, or need a day off.'; return; }
+    if (!ok) { $('form-help').textContent = 'To request time off, please contact your program manager.'; return; }
     // Hint to Google which account to open the form with, for browsers signed in to several.
     $('form-link').href = S.formUrl + (S.formUrl.indexOf('?') < 0 ? '?' : '&') + 'authuser=' + encodeURIComponent(S.profile.email);
   }
+
+  // ---------- my schedule ----------
+  var HOUR_PX = 48, WEEKS_BACK = 4, WEEKS_AHEAD = 52;
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function dayKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function hasWeekend() { return !!S.sched && S.sched.shifts.some(function (s) { return s.day === 0 || s.day === 6; }); }
+  /** Monday of the week to open on. On a weekend with no weekend shifts, that's the week coming up. */
+  function thisMonday() {
+    var t = new Date(now()), dow = t.getDay();
+    if (!hasWeekend() && (dow === 0 || dow === 6)) return addDays(t, dow === 0 ? 1 : 2);
+    return addDays(t, -((dow + 6) % 7));
+  }
+  function weekOffset() { return Math.round((S.week - thisMonday()) / 604800000); }
+
+  /** 480 → '8 AM', 510 → '8:30 AM' */
+  function clockText(min) { var h = Math.floor(min / 60), m = min % 60; return (h % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (h < 12 ? ' AM' : ' PM'); }
+  function rangeText(a, b) { var x = clockText(a), y = clockText(b); return (x.slice(-2) === y.slice(-2) ? x.slice(0, -3) : x) + ' – ' + y; }
+
+  function loadSchedule() {
+    if (S.schedLoading) return;
+    S.schedLoading = true; S.schedError = '';
+    var who = S.session;
+    api('schedule').then(function (res) {
+      if (S.session !== who) return; // signed out meanwhile
+      S.sched = res; S.schedAt = Date.now();
+      if (!S.week) S.week = thisMonday();
+    }).catch(function (err) {
+      if (S.session !== who) return;
+      if (err.code === 'AUTH') { handleError(err); return; }
+      S.schedError = err.message;
+    }).then(function () { S.schedLoading = false; render(); });
+  }
+
+  /** The coach's shifts on one date, each with `closed` (a reason) if the school is closed. */
+  function shiftsOn(date) {
+    var key = dayKey(date), seen = {};
+    return S.sched.shifts.filter(function (s) {
+      var id = [s.location, s.start, s.end].join('|');
+      if (s.day !== date.getDay() || key < s.from || key > s.to || seen[id]) return false;
+      return (seen[id] = true);
+    }).map(function (s) {
+      var c = S.sched.closures.filter(function (c) { return key >= c.from && key <= c.to && (c.all || c.locations.indexOf(s.location) >= 0); })[0];
+      return { location: s.location, start: s.start, end: s.end, closed: c ? c.reason || 'School closed' : '' };
+    }).sort(function (a, b) { return a.start - b.start || a.end - b.end; });
+  }
+
+  /** Places overlapping shifts side by side: sets lane and lanes on each. */
+  function layOut(list) {
+    var group = [], groupEnd = -1;
+    var close = function () { var n = Math.max.apply(null, group.map(function (s) { return s.lane + 1; })); group.forEach(function (s) { s.lanes = n; }); group = []; };
+    list.forEach(function (s) {
+      if (group.length && s.start >= groupEnd) { close(); groupEnd = -1; }
+      var lane = 0;
+      while (group.some(function (g) { return g.lane === lane && g.end > s.start; })) lane++;
+      s.lane = lane; group.push(s); groupEnd = Math.max(groupEnd, s.end);
+    });
+    if (group.length) close();
+    return list;
+  }
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  var drawnWeek = '';
+  function renderSchedule() {
+    var cal = $('cal'), note = $('cal-note');
+    if (!S.sched) {
+      cal.classList.add('hidden'); $('cal-detail').textContent = ''; $('cal-title').textContent = 'My schedule'; drawnWeek = '';
+      ['cal-today', 'cal-prev', 'cal-next'].forEach(function (id) { $(id).disabled = true; });
+      note.textContent = S.schedError || 'Loading your schedule…';
+      return;
+    }
+    var days = [], n = hasWeekend() ? 7 : 5, today = dayKey(new Date(now())), off = weekOffset(), shown = 0, first = 24 * 60;
+    for (var i = 0; i < n; i++) days.push(addDays(S.week, i));
+    $('cal-today').disabled = off === 0; $('cal-prev').disabled = off <= -WEEKS_BACK; $('cal-next').disabled = off >= WEEKS_AHEAD;
+    var a = days[0], b = days[n - 1], md = { month: 'short', day: 'numeric' };
+    $('cal-title').textContent = a.toLocaleDateString('en-US', md) + ' – ' +
+      (a.getMonth() === b.getMonth() ? b.getDate() : b.toLocaleDateString('en-US', md)) + ', ' + b.getFullYear();
+
+    var places = S.sched.shifts.map(function (s) { return s.location; }).filter(function (l, i, all) { return all.indexOf(l) === i; }).sort();
+    var head = el('div', 'cal-head'), body = el('div', 'cal-body'), hours = el('div', 'cal-hours');
+    head.appendChild(el('div'));
+    for (var h = 0; h < 24; h++) { var sp = el('span'); sp.appendChild(el('i', '', clockText(h * 60))); hours.appendChild(sp); }
+    body.appendChild(hours);
+    days.forEach(function (d) {
+      var isToday = dayKey(d) === today;
+      var hd = el('div', 'cal-day' + (isToday ? ' today' : ''), d.toLocaleDateString('en-US', { weekday: 'short' }));
+      hd.appendChild(el('b', '', d.getDate())); head.appendChild(hd);
+      var col = el('div', 'cal-col');
+      layOut(shiftsOn(d)).forEach(function (s) {
+        shown++; first = Math.min(first, s.start);
+        var ev = el('button', 'ev c' + (places.indexOf(s.location) % 3) + (s.closed ? ' closed' : '') + (s.lanes > 1 ? ' narrow' : ''));
+        ev.type = 'button';
+        ev.style.top = s.start / 60 * HOUR_PX + 'px';
+        ev.style.height = Math.max(20, (s.end - s.start) / 60 * HOUR_PX) + 'px';
+        ev.style.left = 'calc(' + s.lane / s.lanes * 100 + '% + 1px)';
+        ev.style.width = 'calc(' + 100 / s.lanes + '% - 2px)';
+        ev.appendChild(el('b', '', s.closed ? 'Closed' : s.location));
+        ev.appendChild(el('span', 't', rangeText(s.start, s.end)));
+        var full = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + ': ' + s.location + ', ' + rangeText(s.start, s.end) +
+          (s.closed ? '. No shift: ' + s.closed + '.' : '');
+        ev.setAttribute('aria-label', full); ev.setAttribute('aria-pressed', 'false'); ev.title = full;
+        ev.addEventListener('click', function () {
+          cal.querySelectorAll('.ev').forEach(function (x) { x.setAttribute('aria-pressed', String(x === ev)); });
+          $('cal-detail').textContent = full;
+          if (!S.sched.incomplete) $('cal-note').textContent = '';
+        });
+        col.appendChild(ev);
+      });
+      if (isToday) { var t = new Date(now()), line = el('div', 'cal-now'); line.style.top = (t.getHours() * 60 + t.getMinutes()) / 60 * HOUR_PX + 'px'; col.appendChild(line); }
+      body.appendChild(col);
+    });
+    var keep = cal.scrollTop, weekKey = dayKey(S.week);
+    cal.style.setProperty('--days', n); cal.style.setProperty('--hour', HOUR_PX + 'px');
+    cal.innerHTML = ''; cal.appendChild(head); cal.appendChild(body);
+    cal.classList.remove('hidden');
+    // Open each week just above its first shift; the rest of the day is a scroll away.
+    cal.scrollTop = drawnWeek === weekKey ? keep : ((shown ? Math.min(first, 9 * 60) : 7 * 60) / 60 - 0.5) * HOUR_PX;
+    drawnWeek = weekKey;
+    $('cal-detail').textContent = '';
+    note.textContent = (S.sched.shifts.length ? shown ? 'Tap a shift for details.' : 'No shifts this week.' : 'There are no shifts on your schedule. Check with your program manager if that looks wrong.') +
+      (S.sched.incomplete ? ' Some of your shifts could not be shown. Please ask your program manager to check your schedule.' : '');
+  }
+  function moveWeek(n) { S.week = n ? addDays(S.week, 7 * n) : thisMonday(); renderSchedule(); }
 
   function workedMs() {
     var o = S.open; if (!o) return 0;
@@ -436,8 +648,34 @@
     withBusy(this, 'Saving…', function () { return api('noLunch', { sessionId: id }); });
   });
 
+  function showPage(page) {
+    S.page = page; banner('', '');
+    if (page === 'schedule' && (!S.sched || Date.now() - S.schedAt > 300000)) loadSchedule();
+    render();
+  }
+  $('tab-clock').addEventListener('click', function () { showPage('clock'); });
+  $('tab-schedule').addEventListener('click', function () { showPage('schedule'); });
+  $('cal-prev').addEventListener('click', function () { moveWeek(-1); });
+  $('cal-next').addEventListener('click', function () { moveWeek(1); });
+  $('cal-today').addEventListener('click', function () { moveWeek(0); });
+
+  function toggleLate(open) {
+    $('notice-buttons').classList.toggle('hidden', open); $('form-help').classList.toggle('hidden', open);
+    $('form-late').classList.toggle('hidden', !open);
+    if (!open) { $('late-min').value = '15'; $('late-note').value = ''; }
+  }
+  $('btn-show-late').addEventListener('click', function () { toggleLate(true); $('late-loc').focus(); });
+  $('btn-late-cancel').addEventListener('click', function () { toggleLate(false); });
+  $('form-late').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    withBusy($('btn-late-send'), 'Sending…', function () {
+      return api('notice', { type: 'late', location: $('late-loc').value, minutes: Number($('late-min').value), note: $('late-note').value })
+        .then(function (r) { toggleLate(false); window.scrollTo(0, 0); return r; });
+    });
+  });
+
   $('signout').addEventListener('click', function () {
-    clearSession();
+    clearSession(); toggleLate(false);
     try { google.accounts.id.disableAutoSelect(); } catch (e) {}
     banner('info', 'Signed out.');
     render();
